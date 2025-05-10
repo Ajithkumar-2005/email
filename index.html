@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Send Mail</title>
+  <style>
+   body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4B0082, #000000); /* KKR purple to black gradient */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .mail-form {
+      background: #FFEB3B; /* Medium yellow shade */
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      
+    }
+    .mail-form .header {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: blue;
+      text-align: center;
+
+    }
+    .mail-form h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .mail-form input, .mail-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .mail-form button {
+      padding: 12px 20px;
+      background: #007bff;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .mail-form button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <form class="mail-form" id="mailForm">
+    <div class="header">Ajithkumar S | Reg no:61781922102006</div>
+    <h2>Send an Email</h2>
+    <label>To Email:</label>
+    <input type="email" name="to" required placeholder="recipient@example.com">
+    <label>Message:</label>
+    <textarea name="message" rows="5" required placeholder="Type your message here..."></textarea>
+    <button type="submit">Send Mail</button>
+  </form>
+
+  <script>
+    document.getElementById("mailForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      const data = new URLSearchParams(formData);
+
+      const response = await fetch('/send-mail', {
+        method: 'POST',
+        body: data
+      });
+
+      const result = await response.text();
+
+      if (result.includes("success")) {
+        alert("✅ Email sent successfully!");
+      } else {
+        alert("❌ Failed to send email.");
+      }
+    });
+  </script>
+</body>
+</html>
